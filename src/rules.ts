@@ -193,7 +193,9 @@ const lcs = (n: number): string => String(Math.round(n));
 /**
  * Nền: token tên `bg`/`background`/`paper`… nếu có; không thì trung tính tối/sáng gặp nhiều nhất.
  * Hoà số lần: nền tối lấy màu gần L 0.18, nền sáng lấy màu SÁNG NHẤT (trước đây cũng lấy gần 0.18 ⇒
- * chọn nhầm `--info-bg` thay vì `--paper` trắng). Nền trạng thái (`ok-bg`…) không bao giờ là nền trang.
+ * chọn nhầm `--info-bg` thay vì `--paper` trắng). Nền trạng thái (`ok-bg`…) không bao giờ là nền trang;
+ * ngược lại nhãn chữ trên mặt trạng thái (`on-danger`, `danger-foreground`…) không loại màu mang nó —
+ * màu đó là chữ đặt trên nền trạng thái, không nói gì về nền trang (issue #15).
  */
 export function inferBg(found: Found[]): { bg: Swatch; source: "inferred" | "assumed" } {
   // Lần dùng làm `color:` là màu chữ, không phải nền: `a { color: #fff }` ba lần không biến trang thành nền trắng.
@@ -201,7 +203,7 @@ export function inferBg(found: Found[]): { bg: Swatch; source: "inferred" | "ass
   const all = found
     .map(asBg)
     .filter((f) => f.count > 0 && f.swatch.c < T.neutralMaxC && (f.swatch.l < 0.3 || f.swatch.l > 0.9));
-  const plain = all.filter((f) => !f.names.some((n) => STATUS.test(words(n))));
+  const plain = all.filter((f) => !f.names.some((n) => STATUS.test(words(n)) && !isLabel(words(n))));
   const pool = plain.length ? plain : all;
   if (!pool.length) return { bg: swatch(new Color("#ffffff")), source: "assumed" };
   const named = pool.filter((f) => f.names.some((n) => BG_NAME.test(words(n))));
