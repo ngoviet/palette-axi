@@ -50,7 +50,7 @@ Yêu cầu: **Node.js ≥ 20**.
 Từ bản release mới nhất (không cần clone):
 
 ```bash
-npm install -g https://github.com/ngoviet/palette-axi/releases/download/v0.4.0/palette-axi-0.4.0.tgz
+npm install -g https://github.com/ngoviet/palette-axi/releases/download/v0.4.1/palette-axi-0.4.1.tgz
 ```
 
 Từ mã nguồn:
